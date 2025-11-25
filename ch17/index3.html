@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log("a1");
+        const p1 = new Promise((rs, rj) => {
+            console.log(1);
+            rs(1 * 10);
+        }).catch((v) => {
+            console.log(v);
+        });
+
+        console.log("a2");
+        const p2 = new Promise((rs, rj) => {
+            console.log(2);
+            rs(2 * 10);
+        });
+
+        console.log("a3");
+        const p3 = new Promise((rs, rj) => {
+            console.log(3);
+            rs(3 * 10);
+        });
+
+        console.log("a4");
+        const p4 = p1.then((v) => { // 다음 프로미스 생성
+            console.log(v);
+            return 10 * v;
+        });
+
+        console.log("a5");
+        const p5 = p2.then((v) => {
+            console.log(v);
+            return 10 * v;
+        });
+
+        console.log("a6");
+        const p6 = p3.then((v) => {
+            console.log(v);
+            return 10 * v; // 번호표
+        });
+        
+        console.log("a7");
+        const p7 = p4.then((v) => {
+            console.log(v);
+        });
+
+        console.log("a8");
+        const p8 = p5.then((v) => {
+            console.log(v);
+        });
+
+
+        console.log("a9");
+        const p9 = p6.then((v) => {
+            console.log(v);
+        });
+        //일단 동기인 a1~a9 실행
+        //2단계 
+        // p4 -> p1.then 실행 => 10
+        //p5 -> p2.then 실행 => 20 
+        //p6 -> p3.then 실행 => 30
+        // p7 -> p4.then 실행 => 10 * 10 => 100
+        //p8 -> p5.then 실행 => 20 * 10 => 200
+        //p9 -> p6.then 실행 => 30 * 10 => 300
+        //이해완???? 나 이제 좀 진짜 적응한 거 같은데?
+    </script>    
+</body>
+</html>

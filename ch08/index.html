@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .p-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-flow: row wrap;
+            width: 550px;
+            height: 350px;
+            border: 1px solid #dbdbdb;
+            padding: 10px;
+            box-sizing: border-box;
+            overflow: hidden;
+            
+        }
+        .c-box {
+            /* display: inline-block; */
+            flex-shrink: 1;
+            box-sizing: border-box;
+            border: 1px solid #dbdbdb;
+            width: 100px;
+            height: 100px;
+        }
+        .p-box2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            border: 1px solid #dbdbdb;
+            width: 300px;
+            height: 300px;
+        }
+        .c-box2 {
+            background-color: red;
+            width: 100px;
+            height: 100px;
+            
+        }
+    </style>
+</head>
+<body>
+
+    <div class="p-box2">
+        <div class="c-box2"></div>
+        
+    </div>
+
+    <div class="p-box">
+        <div class="c-box"></div>
+        <div class="c-box"></div>
+        <div class="c-box"></div>
+        <div class="c-box"></div>
+        <div class="c-box"></div>
+        <div class="c-box"></div>
+        abcd
+    </div>
+    
+</body>
+</html>

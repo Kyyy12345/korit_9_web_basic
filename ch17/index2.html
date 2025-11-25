@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // promise
+        const executor = (resolve, reject) => {
+            console.log(1);
+            console.log(2);
+            setTimeout(() => resolve(), 3000);
+        };
+        
+        new Promise(executor).then(() => {
+            console.log(6);
+        });
+        console.log(3);
+
+        new Promise((resolve, reject) => {
+            console.log(4);
+            console.log(5);
+            resolve();
+        }).then(() => {
+            console.log(7);
+        });
+
+        new Promise((resolve, reject) => {
+                console.log("promise 생성");
+                setTimeout(() => {
+                    // prompt()는 브라우저 환경에서만 작동하며, Node.js에서는 오류가 발생할 수 있습니다.
+                    // 브라우저에서 실행한다고 가정합니다.
+                    const name = prompt("이름입력");
+
+                    if (!name) {
+                        reject("오류: 이름이 입력되지 않았습니다.");
+                        return;
+                    }
+
+                    resolve(name);
+
+                }, 5000); // 5초 대기
+            })
+                .then((name) => { // 수정된 부분: 콜백 함수 괄호 올바르게 닫음
+                    console.log(8); // 이 값은 아마도 입력된 이름이 8인지 확인하려는 의도인 것 같습니다.
+                    console.log(name);
+                })
+                .catch((error) => {
+                    console.log(error);
+                }); // 수정된 부분: 세미콜론 추가
+    </script>
+</body>
+</html>

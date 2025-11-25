@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 구조분해(비구조 할당) - 배열
+        const arr = [1,2,3,4,5];
+        const num1 = arr[0];
+
+        const [ n1, n2, n3, n4, n5 ] = arr; // 순서대로 지정, 변수명은 마음대로
+
+        function getData() {
+            const student = {
+                name: "김준일",
+                age: 32,
+
+            }
+
+            const serverPort = 8080;
+            const status = 200;
+
+            return [ student, serverPort, status];
+        }
+
+        const [ s, sp, st] = getData();
+        console.log(s);
+        console.log(sp);
+        console.log(st);
+
+        function useStatus(initValue) {
+            let v = initValue;
+
+            const setter = (value) => {
+                v = value;
+            }
+
+            const getter = () => {
+                return v;
+            }
+
+            return [ v, setter ];
+        }
+
+        const [ username, setUsername, getUsername ] = useStatus("김준이");
+        console.log(username);
+        setUsername("김준일");
+        console.log(getUsername());
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // async await 비동기
+        function callPromise(num) {
+            return new Promise((rs, rj) => {
+            console.log("프로미스 생성");
+                if (num % 2 !== 0) {
+                    rs("홀수");
+                }else {
+                    rj(new Error("짝수"));
+                }
+            });
+        }
+
+        // const p1 = callPromise();
+        // p1.then(v => console.log(v));
+        callPromise(11).then(v => console.log(v)).catch(e => console.error(e));
+        callPromise(12).then(v => console.log(v)).catch(e => console.error(e));
+
+        async function callPromise2(num) {
+            if(num % 2 !== 0) {
+                return "홀수"; //resolve
+            } else {
+                throw new Error("짝수"); //reject
+            }
+        }
+
+        callPromise2(11).then(v => console.log(v)).catch(e => console.error(e));
+        callPromise2(12).then(v => console.log(v)).catch(e => console.error(e));
+
+        async function callPromise3(num) {
+            if(num % 2 !== 0) {
+                return "홀수"; //resolve
+            } else {
+                throw new Error("짝수"); //reject
+            }
+        }
+
+        async function asyncFunction() {
+            try {
+                const v = await callPromise3(11); // await을 붙이면 promise로 리턴해준거고 await 떼면 그냥 promise
+                // 호출하는 순간 큐에 들어간다
+                console.log(v); // then 역할
+            } catch(e) {
+                console.error(e);
+            }
+
+            try {
+                const v = await callPromise3(12); 
+                console.log(v);
+            } catch(e) {
+                console.error(e);
+            }
+        }
+        asyncFunction();
+        
+    </script>
+</body>
+</html>

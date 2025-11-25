@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>고객 문의 접수</h1>
+    <table>
+        <tbody>
+
+            <tr>
+                <td>
+                    <label for="username">이름</label>
+                </td>
+                <td>
+                    <input type="text" name="" id="username">
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="email">이메일</label>
+                </td>
+                <td>
+                    <input type="text" name="" id="email">
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="pn">전화번호</label>
+                    
+                </td>
+                <td>
+                    <input type="text" name="" id="pn">
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <label for="inquiry">문의 유형</label>
+                    
+                </td>
+                <td>
+                    <select name="" id="inquiry">
+                        <option value="" selected disabled>선택하세요</option>
+                        <option value="">상품문의</option>
+                        <option value="">배송문의</option>
+                        <option value="">교환/환불</option>
+                        <option value="">기타</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>우선순위</td>
+                <td>
+                    <input type="radio" name="priority" id="low">
+                    <label for="low">낮음</label>
+                    <input type="radio" name="priority" id="mid">
+                    <label for="mid">보통</label>
+                    <input type="radio" name="priority" id="high">
+                    <label for="high">높음</label>
+                    <input type="radio" name="priority" id="sos">
+                    <label for="sos">긴급</label>
+                </td>
+            </tr>
+
+            <tr>
+                <td>문의 내용</td>
+                <td>
+                    <textarea name="" id=""></textarea>
+                </td>
+            </tr>
+
+            
+            <!-- 알림 수신 동의 체크박스 -->
+        <tr>
+            <td>알림 수신 동의</td>
+            <td>
+                <input type="checkbox" id="email_agree" />
+                <label for="email_agree">이메일 수신 동의</label>
+                <br />
+                <input type="checkbox" id="sms_agree" />
+                <label for="sms_agree">SMS 수신 동의</label>
+            </td>
+        </tr>
+
+            
+
+            <tr>
+                <td>
+                    <button>문의 접수</button>
+                    <button>초기화</button>
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+</body>
+
+</html>

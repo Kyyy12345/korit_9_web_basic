@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .btn {
+            box-sizing: border-box;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            padding: 5px 10px;
+            background-color: #fff;
+        }
+        .btn:hover {
+            background-color: #fafafa;
+        }
+        .btn:active {
+            background-color: blueviolet;
+        }
+        .btn:focus {
+            outline: none;
+            border: 5px solid red;
+        }
+        .text-input {
+            box-sizing: border-box;
+            outline: none;
+            border: 2px solid #dbdbdb;
+            padding: 3px 5px;
+            cursor: pointer;
+        }
+        .text-input:active {
+            background-color: aqua;
+        }
+        .text-input:disabled ~ .btn {
+            cursor: not-allowed;
+            color: gray;
+            background-color: #eee;
+            
+        }
+    </style>
+</head>
+<body>
+    <input type="text" class="text-input" value="테스트 텍스트" disabled>
+    <button class="btn">버튼</button>
+    <button class="btn">버튼</button>
+    <button class="btn">버튼</button>
+    <button class="btn">버튼</button>
+
+</body>
+</html>
